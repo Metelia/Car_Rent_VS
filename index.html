@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>car Cherry — аренда авто в Варшаве</title>
-<meta name="description" content="Аренда автомобилей в Варшаве: Toyota Camry Hybrid 2023 и BMW 328 xDrive. От 160 zł в сутки, посуточно и на длительный срок.">
+<meta name="description" content="Аренда автомобилей в Варшаве: Camry Hybrid, BMW 328 xDrive, Lexus IS 300h, Škoda Superb. От 120 zł в сутки.">
 <link rel="icon" href="images/logo.png">
 <meta property="og:title" content="car Cherry — аренда авто в Варшаве">
-<meta property="og:description" content="Toyota Camry Hybrid и BMW 328 xDrive от 160 zł/сутки. Варшава.">
+<meta property="og:description" content="Camry Hybrid, BMW 328 xDrive, Lexus IS 300h, Škoda Superb от 120 zł/сутки. Варшава.">
 <meta property="og:image" content="images/camry-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -223,15 +223,15 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
     <div>
       <div class="eyebrow">Аренда автомобилей · Варшава</div>
       <h1>Берите ключи.<br><em>Остальное</em> — наша забота.</h1>
-      <p class="lead">Toyota Camry Hybrid 2023 и BMW 328 xDrive — ухоженные машины на автомате. Посуточно и на длительный срок, оформление за 15 минут.</p>
+      <p class="lead">Camry Hybrid, BMW 328 xDrive, Lexus IS 300h и Škoda Superb — ухоженные машины в хорошем состоянии. Посуточно и на длительный срок, оформление за 15 минут.</p>
       <div class="hero-cta">
         <a class="btn" href="#park">Смотреть автопарк</a>
         <a class="btn ghost" href="https://t.me/carcherry_ring" target="_blank" rel="noopener">Написать в Telegram</a>
       </div>
       <div class="hero-stats">
-        <div><b>от 160 zł</b>за сутки при долгой аренде</div>
-        <div><b>200 км</b>включено в каждые сутки</div>
-        <div><b>2000 zł</b>kaucja, возвращается</div>
+        <div><b>от 120 zł</b>за сутки при долгой аренде</div>
+        <div><b>4 машины</b>в парке прямо сейчас</div>
+        <div><b>от 600 zł</b>kaucja, возвращается</div>
       </div>
     </div>
     <div class="hero-art">
@@ -295,7 +295,7 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
         </div>
         <p class="note" style="margin:18px 0 0" id="tariffTitle"></p>
         <div class="tariffs" id="tariffs"></div>
-        <p class="note">Лимит пробега — 200 км в сутки, перепробег 0,50 zł/км. Kaucja 2000 zł возвращается после сдачи автомобиля. Для договора нужны паспорт и водительское удостоверение.</p>
+        <p class="note" id="tariffNote"></p>
       </div>
 
       <div class="box sum" id="sum"><h3>Ваш заказ</h3><div id="sumBody"></div></div>
@@ -307,10 +307,10 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
   <div class="wrap">
     <div class="head"><div><div class="eyebrow">Условия</div><h2>Без сюрпризов</h2></div></div>
     <div class="terms">
-      <div class="term"><b>2000 zł</b><span>Kaucja — залог, возвращается после сдачи машины</span></div>
-      <div class="term"><b>200 км/сут</b><span>Включённый пробег, дальше 0,50 zł за километр</span></div>
-      <div class="term"><b>Паспорт и права</b><span>Всё, что нужно для договора. Оформление за 15 минут</span></div>
-      <div class="term"><b>Любой срок</b><span>Посуточно или на месяцы, условия гибкие</span></div>
+      <div class="term"><b>от 600 zł</b><span>Kaucja — залог, зависит от машины и возвращается после сдачи</span></div>
+      <div class="term"><b>200–300 км/сут</b><span>Включённый пробег, дальше 0,50 zł за километр</span></div>
+      <div class="term"><b>Документы</b><span>Паспорт и права, по некоторым машинам ещё PESEL</span></div>
+      <div class="term"><b>Подача</b><span>Возможна в аэропорт или по вашему адресу</span></div>
     </div>
   </div>
 </section>
@@ -432,6 +432,73 @@ const CARS=[
         "Путешествий по Польше и Европе",
         "Удовольствия от вождения"]}
     ]
+  },
+  {
+    id:"lexus",
+    name:"Lexus IS 300h",
+    year:2016,
+    status:"В наличии",
+    meta:["2.5 гибрид","автомат","5 мест","седан"],
+    from:180,
+    photos:["images/lexus-1.jpg","images/lexus-interior.jpg","images/lexus-front.jpg","images/lexus-seats.jpg","images/lexus-rear.jpg","images/lexus-wheel.jpg"],
+    tariff:[[1,320],[3,280],[7,220],[29,180]],
+    month:4000,
+    deposit:2000,
+    kmDay:200,
+    docs:"PESEL, водительские права и паспорт",
+    about:"Тихий и плавный гибридный седан: экономичный в городе, спокойный на трассе. Комфортный в управлении даже в долгой дороге.",
+    features:[
+      {title:"Мотор и ход", items:[
+        "Гибридный двигатель 2.5 с автоматической коробкой",
+        "Экономичный расход топлива",
+        "Тихий и плавный ход",
+        "Уверенное поведение на трассе"]},
+      {title:"Салон", items:[
+        "Чистый и ухоженный салон",
+        "Спортивные передние сиденья",
+        "Двухзонный климат-контроль",
+        "Подогрев сидений",
+        "Bluetooth: музыка и громкая связь"]},
+      {title:"Подойдёт для", items:[
+        "Личных поездок по городу",
+        "Командировок",
+        "Поездок за город и по трассе",
+        "Возможна подача в аэропорт или по адресу"]}
+    ]
+  },
+  {
+    id:"superb",
+    name:"Škoda Superb 1.8 TSI",
+    year:null,
+    status:"В наличии",
+    meta:["1.8 турбо","механика","5 мест","седан"],
+    from:120,
+    photos:["images/skoda-1.jpg","images/skoda-interior.jpg","images/skoda-front.jpg","images/skoda-rear.jpg","images/skoda-light.jpg"],
+    tariff:[[1,150],[3,140],[6,120],[29,120]],
+    week:600,
+    month:2400,
+    deposit:600,
+    kmDay:300,
+    docs:"PESEL, водительское удостоверение и паспорт",
+    rows:[["1 сутки","150 zł",1],["2–3 суток","140 zł / сутки",2],["4–6 суток","120 zł / сутки",4],["7 суток","600 zł пакетом","w"],["30 суток","2400 zł",30]],
+    about:"Вместительный седан с турбомотором на механике. Большой багажник, низкий залог и 300 км в сутки — выгодный вариант на каждый день и для долгой аренды.",
+    features:[
+      {title:"Мотор и ход", items:[
+        "Турбированный двигатель 1.8 TSI",
+        "Механическая коробка передач",
+        "Комфортная и уверенная езда",
+        "300 км в сутки включено в тариф"]},
+      {title:"Салон", items:[
+        "Кондиционер",
+        "Большой багажник",
+        "Просторный салон для пяти взрослых",
+        "Аудиосистема с USB и AUX"]},
+      {title:"Подойдёт для", items:[
+        "Ежедневных поездок",
+        "Работы и командировок",
+        "Поездок по Польше",
+        "Долгосрочной аренды"]}
+    ]
   }
 ];
 
@@ -456,32 +523,54 @@ function carSVG(type,paint){
 }
 
 /* ================= тарифы ================= */
-const longRate=car=>car.tariff[car.tariff.length-1][1];
+const tierKey=d=>d===1?1:d<=3?2:d<=7?4:d<30?8:30;
+
+/* стоимость по посуточному тарифу */
+function dailyOpt(car,d){
+  for(const [upTo,rate] of car.tariff)
+    if(d<=upTo) return {total:rate*d, rateText:rate+" zł / сутки", key:tierKey(d)};
+  const r=car.tariff[car.tariff.length-1][1];
+  return {total:r*d, rateText:r+" zł / сутки", key:8};
+}
+/* выбираем самый выгодный вариант: посуточно, неделя или месяц */
 function calcPrice(car,d){
   if(d<=0)return null;
-  if(d>=30){
-    const months=Math.floor(d/30), rest=d%30;
-    return {total:months*car.month + rest*longRate(car),
-            rateText: rest? "пакет 30 суток + "+rest+" по "+longRate(car)+" zł" : "пакет 30 суток"};
+  const opts=[dailyOpt(car,d)];
+  if(car.week && d>=7){
+    const w=Math.floor(d/7), r=d%7;
+    opts.push({total:w*car.week+(r?dailyOpt(car,r).total:0),
+      rateText:`пакет 7 суток${w>1?" × "+w:""}${r?" + "+r+" по тарифу":""}`, key:"w"});
   }
-  for(const [upTo,rate] of car.tariff){
-    if(d<=upTo) return {total:rate*d, rateText:rate+" zł / сутки", rate};
+  if(car.month && d>=30){
+    const m=Math.floor(d/30), r=d%30;
+    opts.push({total:m*car.month+(r?calcPrice(car,r).total:0),
+      rateText:`пакет 30 суток${m>1?" × "+m:""}${r?" + "+r+" по тарифу":""}`, key:30});
   }
+  return opts.reduce((a,b)=>b.total<a.total?b:a);
 }
-const tierKey=d=>d===1?1:d<=3?2:d<=7?4:d<30?8:30;
+
+/* строки тарифной таблицы */
+function tariffRows(car){
+  if(car.rows) return car.rows;
+  const t=car.tariff;
+  return [["1 сутки",t[0][1]+" zł",1],["2–3 суток",t[1][1]+" zł / сутки",2],
+          ["4–7 суток",t[2][1]+" zł / сутки",4],["от 7 суток",t[3][1]+" zł / сутки",8],
+          ["30 суток",car.month+" zł",30]];
+}
 
 /* тарифная сетка выбранной машины */
 function renderTariffs(car,d){
-  const t=car.tariff, box=document.getElementById("tariffs");
+  const box=document.getElementById("tariffs");
   document.getElementById("tariffTitle").textContent="Тарифы · "+car.name;
-  box.innerHTML=`
-    <div class="trow" data-t="1"><span>1 сутки</span><b>${t[0][1]} zł</b></div>
-    <div class="trow" data-t="2"><span>2–3 суток</span><b>${t[1][1]} zł / сутки</b></div>
-    <div class="trow" data-t="4"><span>4–7 суток</span><b>${t[2][1]} zł / сутки</b></div>
-    <div class="trow" data-t="8"><span>от 7 суток</span><b>${t[3][1]} zł / сутки</b></div>
-    <div class="trow" data-t="30"><span>30 суток</span><b>${car.month} zł</b></div>`;
-  const row=box.querySelector('.trow[data-t="'+tierKey(d)+'"]');
-  if(row&&d>0)row.classList.add("on");
+  box.innerHTML=tariffRows(car).map(([label,value,key])=>
+    `<div class="trow" data-t="${key}"><span>${label}</span><b>${value}</b></div>`).join("");
+  const best=calcPrice(car,d);
+  if(best){
+    const row=box.querySelector('.trow[data-t="'+best.key+'"]');
+    if(row)row.classList.add("on");
+  }
+  document.getElementById("tariffNote").textContent=
+    `Лимит пробега — ${car.kmDay} км в сутки, перепробег 0,50 zł/км. Kaucja ${car.deposit} zł возвращается после сдачи автомобиля. Для договора нужны ${car.docs||"паспорт и водительское удостоверение"}.`;
 }
 
 /* комплектация выбранной машины */
