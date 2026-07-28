@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>car Cherry — аренда авто в Варшаве</title>
-<meta name="description" content="Аренда автомобилей в Варшаве. Toyota Camry Hybrid 2023 от 220 zł в сутки. Посуточно и на длительный срок, полная страховка.">
+<meta name="description" content="Аренда автомобилей в Варшаве: Toyota Camry Hybrid 2023 и BMW 328 xDrive. От 160 zł в сутки, посуточно и на длительный срок.">
 <link rel="icon" href="images/logo.png">
 <meta property="og:title" content="car Cherry — аренда авто в Варшаве">
-<meta property="og:description" content="Toyota Camry Hybrid 2023 от 220 zł/сутки. Варшава.">
+<meta property="og:description" content="Toyota Camry Hybrid и BMW 328 xDrive от 160 zł/сутки. Варшава.">
 <meta property="og:image" content="images/camry-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -223,13 +223,13 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
     <div>
       <div class="eyebrow">Аренда автомобилей · Варшава</div>
       <h1>Берите ключи.<br><em>Остальное</em> — наша забота.</h1>
-      <p class="lead">Toyota Camry Hybrid 2023 в богатой комплектации. Посуточно и на длительный срок, машина полностью застрахована и готова к поездке.</p>
+      <p class="lead">Toyota Camry Hybrid 2023 и BMW 328 xDrive — ухоженные машины на автомате. Посуточно и на длительный срок, оформление за 15 минут.</p>
       <div class="hero-cta">
         <a class="btn" href="#park">Смотреть автопарк</a>
         <a class="btn ghost" href="https://t.me/carcherry_ring" target="_blank" rel="noopener">Написать в Telegram</a>
       </div>
       <div class="hero-stats">
-        <div><b>от 220 zł</b>за сутки при долгой аренде</div>
+        <div><b>от 160 zł</b>за сутки при долгой аренде</div>
         <div><b>200 км</b>включено в каждые сутки</div>
         <div><b>2000 zł</b>kaucja, возвращается</div>
       </div>
@@ -274,30 +274,8 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
 
 <section id="equip" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Комплектация</div><h2>Что внутри Camry</h2></div></div>
-    <div class="specs">
-      <div class="spec"><h3>Безопасность</h3><ul>
-        <li>Адаптивный круиз-контроль — держит дистанцию, ускоряется и тормозит сам</li>
-        <li>Удержание в полосе движения (Lane Assist)</li>
-        <li>Контроль слепых зон (Blind Spot Monitor)</li>
-        <li>Предотвращение столкновений (Pre-Collision System)</li>
-        <li>Камера заднего вида</li>
-        <li>Передние и задние парктроники</li>
-      </ul></div>
-      <div class="spec"><h3>Комфорт</h3><ul>
-        <li>Гибридный двигатель 2.5 с автоматической коробкой</li>
-        <li>Двухзонный климат-контроль</li>
-        <li>Бесключевой доступ и запуск кнопкой</li>
-        <li>Светодиодная оптика</li>
-        <li>Просторный салон для пяти взрослых</li>
-      </ul></div>
-      <div class="spec"><h3>Мультимедиа</h3><ul>
-        <li>Заводская система Toyota</li>
-        <li>Встроенная навигация</li>
-        <li>Bluetooth: музыка и громкая связь</li>
-        <li>USB для зарядки устройств</li>
-      </ul></div>
-    </div>
+    <div class="head"><div><div class="eyebrow">Комплектация</div><h2 id="equipTitle">Что внутри</h2><p id="equipAbout"></p></div></div>
+    <div class="specs" id="specs"></div>
   </div>
 </section>
 
@@ -315,14 +293,9 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
           <div class="field"><label for="fio">Имя</label><input id="fio" placeholder="Как к вам обращаться"></div>
           <div class="field"><label for="phone">Телефон</label><input id="phone" placeholder="+48 ..."></div>
         </div>
-        <div class="tariffs" id="tariffs">
-          <div class="trow" data-t="1"><span>1 сутки</span><b>330 zł</b></div>
-          <div class="trow" data-t="2"><span>2–3 суток</span><b>300 zł / сутки</b></div>
-          <div class="trow" data-t="4"><span>4–7 суток</span><b>260 zł / сутки</b></div>
-          <div class="trow" data-t="8"><span>от 7 суток</span><b>220 zł / сутки</b></div>
-          <div class="trow" data-t="30"><span>30 суток</span><b>4900 zł</b></div>
-        </div>
-        <p class="note">Лимит пробега — 200 км в сутки, перепробег 0,50 zł/км. Kaucja 2000 zł возвращается после сдачи автомобиля.</p>
+        <p class="note" style="margin:18px 0 0" id="tariffTitle"></p>
+        <div class="tariffs" id="tariffs"></div>
+        <p class="note">Лимит пробега — 200 км в сутки, перепробег 0,50 zł/км. Kaucja 2000 zł возвращается после сдачи автомобиля. Для договора нужны паспорт и водительское удостоверение.</p>
       </div>
 
       <div class="box sum" id="sum"><h3>Ваш заказ</h3><div id="sumBody"></div></div>
@@ -336,8 +309,8 @@ footer{background:var(--asphalt);color:var(--muted-d);border-top:1px solid var(-
     <div class="terms">
       <div class="term"><b>2000 zł</b><span>Kaucja — залог, возвращается после сдачи машины</span></div>
       <div class="term"><b>200 км/сут</b><span>Включённый пробег, дальше 0,50 zł за километр</span></div>
-      <div class="term"><b>Страховка</b><span>Автомобиль полностью застрахован и готов к эксплуатации</span></div>
-      <div class="term"><b>Любой срок</b><span>Посуточно или на месяцы — как удобно вам</span></div>
+      <div class="term"><b>Паспорт и права</b><span>Всё, что нужно для договора. Оформление за 15 минут</span></div>
+      <div class="term"><b>Любой срок</b><span>Посуточно или на месяцы, условия гибкие</span></div>
     </div>
   </div>
 </section>
@@ -406,14 +379,65 @@ const CARS=[
     tariff:[[1,330],[3,300],[7,260],[29,220]],
     month:4900,
     deposit:2000,
-    kmDay:200
+    kmDay:200,
+    about:"Гибрид 2.5 в богатой комплектации. Экономичный в городе и спокойный на трассе — подойдёт и для поездок по Варшаве, и для дальних маршрутов.",
+    features:[
+      {title:"Безопасность", items:[
+        "Адаптивный круиз-контроль — держит дистанцию, ускоряется и тормозит сам",
+        "Удержание в полосе движения (Lane Assist)",
+        "Контроль слепых зон (Blind Spot Monitor)",
+        "Предотвращение столкновений (Pre-Collision System)",
+        "Камера заднего вида",
+        "Передние и задние парктроники"]},
+      {title:"Комфорт", items:[
+        "Гибридный двигатель 2.5 с автоматической коробкой",
+        "Двухзонный климат-контроль",
+        "Бесключевой доступ и запуск кнопкой",
+        "Светодиодная оптика",
+        "Просторный салон для пяти взрослых"]},
+      {title:"Мультимедиа", items:[
+        "Заводская система Toyota",
+        "Встроенная навигация",
+        "Bluetooth: музыка и громкая связь",
+        "USB для зарядки устройств"]}
+    ]
+  },
+  {
+    id:"bmw328",
+    name:"BMW 328 xDrive",
+    year:null,
+    status:"В наличии",
+    meta:["полный привод","автомат","5 мест","седан"],
+    from:160,
+    photos:["images/bmw-1.jpg","images/bmw-interior.jpg","images/bmw-2.jpg"],
+    tariff:[[1,320],[3,280],[7,220],[29,160]],
+    month:4000,
+    deposit:2000,
+    kmDay:200,
+    about:"Динамичный и ухоженный седан с полным приводом xDrive. Уверенно держит дорогу в любую погоду — для города, командировок и поездок по Европе.",
+    features:[
+      {title:"Привод и мотор", items:[
+        "Полный привод xDrive",
+        "Автоматическая коробка передач",
+        "Отличное техническое состояние",
+        "Комфортная и уверенная езда"]},
+      {title:"Салон", items:[
+        "Чистый и ухоженный салон",
+        "Двухзонный климат-контроль",
+        "Отделка деревянными вставками",
+        "Держатель для телефона"]},
+      {title:"Подойдёт для", items:[
+        "Личных поездок по Варшаве",
+        "Командировок",
+        "Путешествий по Польше и Европе",
+        "Удовольствия от вождения"]}
+    ]
   }
 ];
 
-/* «скоро в парке» — рисованные заглушки, пока фото нет */
+/* «скоро в парке» — рисованная заглушка, пока фото нет */
 const SOON=[
-  {name:"Внедорожник", meta:["скоро","автомат"], type:"suv", paint:"#3a3f46"},
-  {name:"Городской хэтчбек", meta:["скоро","эконом"], type:"hatch", paint:"#c8ccd1"}
+  {name:"Следующая машина", meta:["скоро","автомат"], type:"suv", paint:"#3a3f46"}
 ];
 
 /* ================= рисованные силуэты для заглушек ================= */
@@ -432,17 +456,41 @@ function carSVG(type,paint){
 }
 
 /* ================= тарифы ================= */
+const longRate=car=>car.tariff[car.tariff.length-1][1];
 function calcPrice(car,d){
   if(d<=0)return null;
   if(d>=30){
     const months=Math.floor(d/30), rest=d%30;
-    return {total:months*car.month + rest*220, label:"30 суток", rateText:"пакет 30 суток"};
+    return {total:months*car.month + rest*longRate(car),
+            rateText: rest? "пакет 30 суток + "+rest+" по "+longRate(car)+" zł" : "пакет 30 суток"};
   }
   for(const [upTo,rate] of car.tariff){
-    if(d<=upTo) return {total:rate*d, label:upTo, rateText:rate+" zł / сутки", rate};
+    if(d<=upTo) return {total:rate*d, rateText:rate+" zł / сутки", rate};
   }
 }
 const tierKey=d=>d===1?1:d<=3?2:d<=7?4:d<30?8:30;
+
+/* тарифная сетка выбранной машины */
+function renderTariffs(car,d){
+  const t=car.tariff, box=document.getElementById("tariffs");
+  document.getElementById("tariffTitle").textContent="Тарифы · "+car.name;
+  box.innerHTML=`
+    <div class="trow" data-t="1"><span>1 сутки</span><b>${t[0][1]} zł</b></div>
+    <div class="trow" data-t="2"><span>2–3 суток</span><b>${t[1][1]} zł / сутки</b></div>
+    <div class="trow" data-t="4"><span>4–7 суток</span><b>${t[2][1]} zł / сутки</b></div>
+    <div class="trow" data-t="8"><span>от 7 суток</span><b>${t[3][1]} zł / сутки</b></div>
+    <div class="trow" data-t="30"><span>30 суток</span><b>${car.month} zł</b></div>`;
+  const row=box.querySelector('.trow[data-t="'+tierKey(d)+'"]');
+  if(row&&d>0)row.classList.add("on");
+}
+
+/* комплектация выбранной машины */
+function renderEquip(car){
+  document.getElementById("equipTitle").textContent="Что внутри "+car.name;
+  document.getElementById("equipAbout").textContent=car.about;
+  document.getElementById("specs").innerHTML=car.features.map(g=>`
+    <div class="spec"><h3>${g.title}</h3><ul>${g.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+}
 const plural=(n,f)=>{const m=n%10,h=n%100;return f[(m===1&&h!==11)?0:(m>=2&&m<=4&&(h<10||h>=20))?1:2]};
 const iso=d=>d.toISOString().slice(0,10);
 
@@ -473,7 +521,7 @@ function renderGrid(){
         <div class="thumbs">${c.photos.slice(1).map((p,i)=>`
           <button type="button" data-photo="${c.id}" data-i="${i+1}" aria-label="Фото ${i+2}"><img src="${p}" alt=""></button>`).join("")}</div>
         <div class="card-b">
-          <h3>${c.name} <span style="color:var(--muted);font-size:15px">${c.year}</span></h3>
+          <h3>${c.name} ${c.year?`<span style="color:var(--muted);font-size:15px">${c.year}</span>`:""}</h3>
           <div class="meta">${c.meta.map(m=>`<span>${m}</span>`).join("")}</div>
           <div class="price-line"><b>от ${c.from} zł</b><small>в сутки · залог ${c.deposit} zł</small></div>
           <button class="btn ${state.picked===c.id?"dark":""}" type="button" data-pick="${c.id}">${state.picked===c.id?"Выбрано ✓":"Выбрать"}</button>
@@ -513,16 +561,15 @@ function days(){
 }
 function renderSum(){
   const car=CARS.find(c=>c.id===state.picked), d=days(), body=$("sumBody");
-  document.querySelectorAll(".trow").forEach(r=>r.classList.remove("on"));
   if(!car){body.innerHTML='<p class="note" style="margin:0">Выберите машину в автопарке — здесь появится расчёт.</p>';return;}
+  renderTariffs(car,d); renderEquip(car);
   const p=calcPrice(car,d);
   if(!p){
     body.innerHTML=`<p class="note" style="margin:0">Возврат должен быть позже получения. Поправьте даты — и увидите сумму.</p>`;
     return;
   }
-  const row=document.querySelector('.trow[data-t="'+tierKey(d)+'"]'); if(row)row.classList.add("on");
   body.innerHTML=`
-    <div class="sum-car"><img src="${car.photos[0]}" alt=""><div><b>${car.name}</b><br><small>${car.year} · ${car.meta[0]}</small></div></div>
+    <div class="sum-car"><img src="${car.photos[0]}" alt=""><div><b>${car.name}</b><br><small>${[car.year,car.meta[0]].filter(Boolean).join(" · ")}</small></div></div>
     <div class="row"><span>Срок аренды</span><b>${d} ${plural(d,["сутки","суток","суток"])}</b></div>
     <div class="row"><span>Тариф</span><b>${p.rateText}</b></div>
     <div class="row"><span>Включённый пробег</span><b>${car.kmDay*d} км</b></div>
