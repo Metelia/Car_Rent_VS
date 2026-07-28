@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КЛЮЧ — аренда авто</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#15181d;
+  --asphalt-2:#1e232b;
+  --concrete:#c9ced6;
+  --paper:#f2f3f5;
+  --paper-2:#ffffff;
+  --marking:#ffc800;
+  --marking-dark:#e0ab00;
+  --ink:#0c0e11;
+  --muted:#5d646e;
+  --line:#d5d9df;
+  --red:#e8503a;
+  --radius:14px;
+  --shadow:0 14px 34px rgba(12,14,17,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,Segoe UI,Roboto,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{
+  font-family:"Oswald","Arial Narrow",Impact,sans-serif;
+  font-weight:600;text-transform:uppercase;letter-spacing:.01em;margin:0;line-height:1.02;
+}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marking);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(21,24,29,.96);color:#fff;border-bottom:1px solid #2b313a}
+.top-in{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{width:30px;height:30px;flex:none}
+.brand b{font-family:"Oswald",sans-serif;font-size:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#c9ced6;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--marking)}
+.tel{background:var(--marking);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.tel:hover{background:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #39404b;color:#fff;border-radius:10px;padding:8px 12px}
+
+/* ---------- герой ---------- */
+.hero{background:var(--asphalt);color:#fff;position:relative;overflow:hidden;padding:56px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--marking)}
+.hero h1{font-size:clamp(38px,5.6vw,74px);margin:16px 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--marking)}
+.hero p.lead{color:#aeb5c0;max-width:44ch;margin:0 0 26px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;padding-top:22px;margin-top:26px;border-top:1px solid #2b313a}
+.hero-stats div{font-size:13px;color:#8f97a3;max-width:150px}
+.hero-stats b{display:block;font-family:"Oswald",sans-serif;font-size:30px;color:#fff;font-weight:600}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.road{margin-top:44px;height:64px;background:var(--asphalt-2);border-top:1px solid #2b313a;display:flex;align-items:center;overflow:hidden}
+.road span{display:block;height:6px;width:100%;background:repeating-linear-gradient(90deg,var(--marking) 0 54px,transparent 54px 108px);animation:run 3.4s linear infinite}
+@keyframes run{to{background-position-x:-108px}}
+
+/* ---------- панель поиска ---------- */
+.panel{background:var(--paper-2);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:14px;align-items:end;margin-top:-32px;position:relative;z-index:5}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.field input,.field select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 12px;width:100%}
+.field input:hover,.field select:hover{border-color:#a9b0ba}
+.btn{border:none;border-radius:10px;padding:13px 24px;font-weight:600;cursor:pointer;background:var(--ink);color:#fff;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--marking);color:var(--ink)}
+.btn-y:hover{background:var(--marking-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+
+/* ---------- секции ---------- */
+section{padding:78px 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(28px,3.4vw,44px)}
+.head p{color:var(--muted);margin:8px 0 0;max-width:52ch}
+
+/* ---------- фильтры ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:9px 18px;cursor:pointer;font-size:14px;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- карточки авто ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:22px}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card[data-picked="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--marking)}
+.pic{background:linear-gradient(180deg,#eef0f3,#e2e6ea);border-radius:10px;padding:6px 4px 0;position:relative}
+.pic svg{width:100%;height:auto;display:block}
+.tag{position:absolute;top:10px;left:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 9px;border-radius:6px}
+.card:hover .rim{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.name h3{font-size:23px}
+.price{font-family:"Oswald",sans-serif;font-size:26px;font-weight:600;white-space:nowrap}
+.price small{font-size:12px;color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-weight:400}
+.specs{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 14px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.swatches{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.swatches span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-right:2px}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{border-color:var(--ink)}
+.card .btn{margin-top:auto;width:100%}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:44px;text-align:center;color:var(--muted)}
+
+/* ---------- бронирование ---------- */
+.booking{background:var(--asphalt);color:#fff}
+.booking .head h2{color:#fff}
+.booking .head p{color:#9aa2ae}
+.book-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.box{background:var(--asphalt-2);border:1px solid #2b313a;border-radius:var(--radius);padding:24px}
+.box h3{font-size:20px;margin-bottom:14px}
+.box .field label{color:#8f97a3}
+.box .field input{background:#171b21;border-color:#333b46;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.extra{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #2b313a;border-radius:10px;margin-top:10px;cursor:pointer}
+.extra:hover{border-color:#46505d}
+.extra input{margin-top:4px;accent-color:var(--marking)}
+.extra b{display:block;font-weight:600}
+.extra small{color:#8f97a3}
+.sum{position:sticky;top:88px}
+.sum .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #2f3742;font-size:15px}
+.sum .row span:first-child{color:#9aa2ae}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-family:"Oswald",sans-serif;font-size:34px;font-weight:600}
+.sum .btn{width:100%;margin-top:16px}
+.sum-car{display:flex;align-items:center;gap:12px;background:#171b21;border-radius:10px;padding:10px;margin-bottom:14px}
+.sum-car svg{width:104px;height:auto;flex:none}
+.hint{color:#8f97a3;font-size:13px;margin-top:12px}
+.ok{background:var(--marking);color:var(--ink);border-radius:var(--radius);padding:24px}
+.ok h3{font-size:24px}
+.ok .num{font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:.1em}
+
+/* ---------- как это работает ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Oswald",sans-serif;font-size:44px;color:var(--marking);display:block;line-height:1;margin-bottom:10px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- подвал ---------- */
+footer{background:var(--asphalt);color:#8f97a3;padding:44px 0;border-top:1px solid #2b313a}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px}
+.foot a{color:#c9ced6;text-decoration:none}
+.foot a:hover{color:var(--marking)}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:12px}
+  .panel{grid-template-columns:1fr 1fr;margin-top:-20px}
+  .panel .btn{grid-column:1/-1}
+  .book-grid{grid-template-columns:1fr}
+  .sum{position:static}
+  .steps{grid-template-columns:1fr}
+  .nav{display:none}
+  .burger{display:block}
+  .nav.open{display:flex;position:absolute;top:68px;left:0;right:0;background:var(--asphalt);flex-direction:column;padding:16px 4vw;gap:12px;border-bottom:1px solid #2b313a}
+}
+@media (max-width:620px){
+  .panel{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="11" cy="12" r="7" fill="none" stroke="#ffc800" stroke-width="3"/>
+        <path d="M15 16 L27 26 M22 21 l-4 4 M26 25 l-3 3" stroke="#ffc800" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <b>Ключ</b>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav class="nav" id="nav">
+      <a href="#park">Автопарк</a>
+      <a href="#booking">Бронирование</a>
+      <a href="#how">Как это работает</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+48221234567">+48 22 123 45 67</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Аренда авто без залога наличными</div>
+      <h1>Берите ключи.<br><em>Остальное</em> — наша забота.</h1>
+      <p class="lead">36 машин в парке, подача по городу за 40 минут, полная страховка и круглосуточная поддержка на дороге. Выбирайте машину по картинке — цвет тоже ваш.</p>
+      <div class="hero-stats">
+        <div><b>15 мин</b>оформление на месте</div>
+        <div><b>0 €</b>комиссия за отмену за сутки</div>
+        <div><b>24/7</b>помощь на дороге</div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </div>
+  <div class="road"><span></span></div>
+</section>
+
+<div class="wrap">
+  <form class="panel" id="searchForm">
+    <div class="field">
+      <label for="city">Город получения</label>
+      <select id="city">
+        <option>Варшава — центр, ул. Маршалковская 12</option>
+        <option>Варшава — аэропорт Шопена</option>
+        <option>Краков — Главный вокзал</option>
+        <option>Гданьск — аэропорт</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="from">Дата получения</label>
+      <input type="date" id="from">
+    </div>
+    <div class="field">
+      <label for="to">Дата возврата</label>
+      <input type="date" id="to">
+    </div>
+    <button class="btn btn-y" type="submit">Показать машины</button>
+  </form>
+</div>
+
+<section id="park">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Автопарк</h2>
+        <p>Все машины не старше трёх лет, обслуживаются у официального дилера. Нажмите на кружок с цветом — кузов перекрасится.</p>
+      </div>
+      <div class="mono" id="count" style="color:var(--muted);font-size:13px"></div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Класс автомобиля"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Бронирование</h2>
+        <p>Стоимость считается сразу: тариф за сутки, срок аренды и дополнительные услуги.</p>
+      </div>
+    </div>
+    <div class="book-grid">
+      <div class="box">
+        <h3>Данные водителя</h3>
+        <div class="two">
+          <div class="field"><label for="fio">Имя и фамилия</label><input id="fio" placeholder="Анна Ковальская"></div>
+          <div class="field"><label for="phone">Телефон</label><input id="phone" placeholder="+48 600 000 000"></div>
+        </div>
+        <div class="two" style="margin-top:14px">
+          <div class="field"><label for="from2">Получение</label><input type="date" id="from2"></div>
+          <div class="field"><label for="to2">Возврат</label><input type="date" id="to2"></div>
+        </div>
+        <h3 style="margin-top:26px">Дополнительно</h3>
+        <label class="extra"><input type="checkbox" data-extra="seat" data-price="4"><span><b>Детское кресло</b><small>4 € в сутки, установим до подачи</small></span></label>
+        <label class="extra"><input type="checkbox" data-extra="driver" data-price="6"><span><b>Второй водитель</b><small>6 € в сутки, вписываем в договор</small></span></label>
+        <label class="extra"><input type="checkbox" data-extra="ins" data-price="12"><span><b>Полная страховка без франшизы</b><small>12 € в сутки, залог не блокируем</small></span></label>
+      </div>
+
+      <div class="box sum" id="sum">
+        <h3>Ваш заказ</h3>
+        <div id="sumBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head"><div><h2>Как это работает</h2><p>Три шага от выбора машины до поездки.</p></div></div>
+    <div class="steps">
+      <div class="step"><h3>Выбираете машину</h3><p>Указываете даты, класс и цвет. Бронь держим 60 минут, предоплата не нужна.</p></div>
+      <div class="step"><h3>Присылаем документы</h3><p>Договор приходит на телефон. Нужны только права от года и паспорт.</p></div>
+      <div class="step"><h3>Забираете ключи</h3><p>В офисе или по адресу подачи. Осмотр вместе с менеджером — 15 минут.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap foot">
+    <div>
+      <b style="font-family:Oswald,sans-serif;font-size:22px;letter-spacing:.14em;color:#fff">КЛЮЧ</b>
+      <p style="margin:6px 0 0">Аренда автомобилей в Польше<br>Варшава, ул. Маршалковская 12</p>
+    </div>
+    <div>
+      <p style="margin:0">Пн–Вс, 07:00–23:00<br><a href="tel:+48221234567">+48 22 123 45 67</a><br><a href="mailto:hello@kluch.example">hello@kluch.example</a></p>
+    </div>
+    <div>
+      <p style="margin:0"><a href="#park">Автопарк</a><br><a href="#booking">Бронирование</a><br><a href="#how">Как это работает</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= силуэты машин (рисуются кодом) ================= */
+const SIL = {
+  hatch:{
+    body:"M16 118 C12 100 16 88 30 84 L66 76 L104 46 C106 44 110 44 116 44 L210 44 C218 44 222 46 226 52 L282 86 C296 92 304 102 304 118 L286 118 C286 86 218 86 218 118 L116 118 C116 86 48 86 48 118 Z",
+    glass:["M74 76 L108 48 L152 48 L152 76 Z","M160 76 L160 48 L206 48 L240 76 Z"],
+    wheels:[[82,114,26],[252,114,26]],
+    extras:'<path d="M156 78 L156 114" stroke="rgba(0,0,0,.28)" stroke-width="2"/><rect x="136" y="84" width="14" height="4" rx="2" fill="rgba(0,0,0,.35)"/><path d="M20 90 L42 85 L44 93 L22 97 Z" fill="#fff8d8"/><rect x="288" y="88" width="12" height="12" rx="3" fill="#e8503a"/><path d="M104 66 L94 63 L94 70 Z" fill="rgba(0,0,0,.45)"/>'
+  },
+  sedan:{
+    body:"M14 118 C10 100 14 88 28 84 L64 76 L106 46 C108 44 112 43 118 43 L200 43 C206 43 210 45 213 49 L250 78 L308 84 C320 87 326 98 326 118 L286 118 C286 86 218 86 218 118 L116 118 C116 86 48 86 48 118 Z",
+    glass:["M72 76 L110 47 L150 47 L150 76 Z","M158 76 L158 47 L198 47 L224 76 Z"],
+    wheels:[[82,114,26],[252,114,26]],
+    extras:'<path d="M154 78 L154 114" stroke="rgba(0,0,0,.28)" stroke-width="2"/><rect x="134" y="84" width="14" height="4" rx="2" fill="rgba(0,0,0,.35)"/><path d="M18 90 L40 85 L42 93 L20 97 Z" fill="#fff8d8"/><rect x="306" y="88" width="14" height="10" rx="3" fill="#e8503a"/><path d="M106 66 L96 63 L96 70 Z" fill="rgba(0,0,0,.45)"/>'
+  },
+  suv:{
+    body:"M14 112 C10 94 14 80 28 76 L64 68 L100 38 C104 34 109 32 116 32 L232 32 C240 32 246 36 250 44 L292 82 C302 90 306 98 306 112 L292 112 C292 78 216 78 216 112 L118 112 C118 78 42 78 42 112 Z",
+    glass:["M70 72 L104 36 L150 36 L150 72 Z","M158 72 L158 36 L200 36 L200 72 Z","M208 72 L208 36 L232 36 L252 72 Z"],
+    wheels:[[80,110,30],[254,110,30]],
+    extras:'<path d="M154 74 L154 108 M204 74 L204 108" stroke="rgba(0,0,0,.28)" stroke-width="2"/><rect x="132" y="80" width="14" height="4" rx="2" fill="rgba(0,0,0,.35)"/><path d="M18 82 L42 77 L44 86 L20 90 Z" fill="#fff8d8"/><rect x="290" y="84" width="14" height="12" rx="3" fill="#e8503a"/><path d="M100 58 L88 55 L88 62 Z" fill="rgba(0,0,0,.45)"/><rect x="42" y="104" width="264" height="8" rx="4" fill="rgba(0,0,0,.28)"/>'
+  },
+  van:{
+    body:"M16 116 C12 98 16 86 30 82 L66 74 L100 42 C104 38 110 36 118 36 L246 36 C254 36 260 40 262 48 L286 84 C300 88 308 98 308 116 L294 116 C294 84 218 84 218 116 L122 116 C122 84 46 84 46 116 Z",
+    glass:["M74 74 L106 40 L150 40 L150 74 Z","M158 74 L158 40 L202 40 L202 74 Z","M210 74 L210 40 L248 40 L262 74 Z"],
+    wheels:[[84,113,27],[256,113,27]],
+    extras:'<path d="M154 76 L154 112 M206 76 L206 112" stroke="rgba(0,0,0,.28)" stroke-width="2"/><rect x="134" y="82" width="14" height="4" rx="2" fill="rgba(0,0,0,.35)"/><path d="M20 88 L44 83 L46 91 L22 95 Z" fill="#fff8d8"/><rect x="292" y="86" width="13" height="12" rx="3" fill="#e8503a"/><path d="M100 62 L90 59 L90 66 Z" fill="rgba(0,0,0,.45)"/>'
+  },
+  coupe:{
+    body:"M12 118 C8 102 12 90 26 86 L68 78 L112 52 C118 48 124 46 132 46 L196 46 C204 46 210 48 214 54 L268 82 L310 88 C322 91 328 100 328 118 L294 118 C294 86 218 86 218 118 L122 118 C122 86 46 86 46 118 Z",
+    glass:["M78 78 L116 50 L156 50 L156 78 Z","M164 78 L164 50 L196 50 L236 78 Z"],
+    wheels:[[84,113,27],[256,113,27]],
+    extras:'<path d="M160 80 L160 114" stroke="rgba(0,0,0,.28)" stroke-width="2"/><rect x="140" y="86" width="16" height="4" rx="2" fill="rgba(0,0,0,.35)"/><path d="M16 92 L44 86 L46 94 L18 99 Z" fill="#fff8d8"/><rect x="308" y="92" width="16" height="9" rx="3" fill="#e8503a"/><path d="M112 70 L100 67 L100 74 Z" fill="rgba(0,0,0,.45)"/><path d="M46 112 L294 112" stroke="rgba(0,0,0,.22)" stroke-width="5"/>'
+  },
+  ev:{
+    body:"M14 116 C8 96 14 82 28 78 L60 70 C74 68 84 62 96 50 C106 40 116 34 130 34 L208 34 C224 34 236 40 246 50 L286 82 C300 88 306 98 306 116 L292 116 C292 82 216 82 216 116 L120 116 C120 82 44 82 44 116 Z",
+    glass:["M74 72 L106 44 L150 44 L150 72 Z","M158 72 L158 44 L206 44 L240 72 Z"],
+    wheels:[[82,112,28],[254,112,28]],
+    extras:'<path d="M154 74 L154 110" stroke="rgba(0,0,0,.28)" stroke-width="2"/><rect x="134" y="80" width="14" height="4" rx="2" fill="rgba(0,0,0,.35)"/><path d="M18 86 L46 82 L47 90 L20 94 Z" fill="#fff8d8"/><rect x="290" y="86" width="14" height="10" rx="3" fill="#e8503a"/><path d="M96 60 L86 57 L86 64 Z" fill="rgba(0,0,0,.45)"/><path d="M262 96 l-7 11 h6 l-5 9 12 -13 h-6 l6 -7 z" fill="#ffc800"/>'
+  }
+};
+
+function carSVG(type,paint,scale){
+  const s=SIL[type];
+  const wheels=s.wheels.map(([cx,cy,r])=>`
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#16191e"/>
+    <g class="rim" style="transform-box:view-box;transform-origin:${cx}px ${cy}px">
+      <circle cx="${cx}" cy="${cy}" r="${r-10}" fill="#cdd2d9"/>
+      <g stroke="#8d95a1" stroke-width="3" stroke-linecap="round">
+        <path d="M${cx-(r-12)} ${cy} H${cx+(r-12)}"/>
+        <path d="M${cx} ${cy-(r-12)} V${cy+(r-12)}"/>
+        <path d="M${cx-(r-14)} ${cy-(r-14)} L${cx+(r-14)} ${cy+(r-14)}"/>
+        <path d="M${cx-(r-14)} ${cy+(r-14)} L${cx+(r-14)} ${cy-(r-14)}"/>
+      </g>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="#16191e"/>
+    </g>`).join("");
+  const glass=s.glass.map(g=>`<path d="${g}" fill="#2b3440" opacity=".82"/>`).join("");
+  return `<svg viewBox="0 0 340 156" role="img" aria-label="Иллюстрация автомобиля">
+    <ellipse cx="172" cy="146" rx="152" ry="7" fill="#0c0e11" opacity=".16"/>
+    <path d="${s.body}" fill="${paint}" stroke="#0c0e11" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="${s.body}" fill="#fff" opacity=".10"/>
+    ${glass}${s.extras}${wheels}
+  </svg>`;
+}
+
+/* ================= данные автопарка ================= */
+const CARS=[
+  {id:"atom", name:"Атом Сити", cls:"Эконом", type:"hatch", price:29, seats:5, gear:"автомат", eco:"5.4 л/100 км", colors:["#e04a3b","#f2f4f6","#3b7fd4","#2f3439"]},
+  {id:"nota", name:"Нота 1.4", cls:"Эконом", type:"hatch", price:25, seats:5, gear:"механика", eco:"5.1 л/100 км", colors:["#4fa08a","#f2f4f6","#ffc800","#7a8290"]},
+  {id:"grand", name:"Гранд Лайн", cls:"Комфорт", type:"sedan", price:44, seats:5, gear:"автомат", eco:"6.8 л/100 км", colors:["#1f2933","#8e99a6","#f2f4f6","#2e5aa8"]},
+  {id:"voyage", name:"Вояж Универсал", cls:"Комфорт", type:"van", price:52, seats:7, gear:"автомат", eco:"7.2 л/100 км", colors:["#5b6470","#f2f4f6","#2f6b57","#1f2933"]},
+  {id:"terra", name:"Терра 4×4", cls:"Внедорожник", type:"suv", price:69, seats:5, gear:"автомат", eco:"9.1 л/100 км", colors:["#5c6b4a","#1f2933","#c86a3a","#f2f4f6"]},
+  {id:"pik", name:"Пик Про", cls:"Внедорожник", type:"suv", price:78, seats:7, gear:"автомат", eco:"9.8 л/100 км", colors:["#2b3a4a","#a8adb5","#7a4b2a","#f2f4f6"]},
+  {id:"kortezh", name:"Кортеж GT", cls:"Премиум", type:"coupe", price:120, seats:4, gear:"автомат", eco:"8.9 л/100 км", colors:["#12151a","#8b1f2b","#d6dae0","#2b4d8c"]},
+  {id:"volt", name:"Вольт E", cls:"Электро", type:"ev", price:58, seats:5, gear:"автомат", eco:"запас хода 420 км", colors:["#f2f4f6","#2fa1b8","#1f2933","#ffc800"]}
+];
+
+const CLASSES=["Все","Эконом","Комфорт","Внедорожник","Премиум","Электро"];
+const state={filter:"Все", paint:{}, picked:null, days:3};
+CARS.forEach(c=>state.paint[c.id]=c.colors[0]);
+
+/* ================= даты ================= */
+const iso=d=>d.toISOString().slice(0,10);
+const today=new Date(); const later=new Date(Date.now()+3*864e5);
+["from","from2"].forEach(id=>document.getElementById(id).value=iso(today));
+["to","to2"].forEach(id=>document.getElementById(id).value=iso(later));
+
+function daysBetween(){
+  const a=new Date(document.getElementById("from2").value);
+  const b=new Date(document.getElementById("to2").value);
+  if(isNaN(a)||isNaN(b))return 0;
+  return Math.max(0,Math.round((b-a)/864e5));
+}
+function plural(n,f){const m=n%10,h=n%100;return f[(m===1&&h!==11)?0:(m>=2&&m<=4&&(h<10||h>=20))?1:2];}
+
+/* ================= отрисовка ================= */
+const grid=document.getElementById("grid");
+const filtersEl=document.getElementById("filters");
+
+CLASSES.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="chip";b.type="button";b.textContent=c;
+  b.setAttribute("aria-pressed",String(c===state.filter));
+  b.onclick=()=>{state.filter=c;[...filtersEl.children].forEach(x=>x.setAttribute("aria-pressed",String(x.textContent===c)));renderGrid();};
+  filtersEl.appendChild(b);
+});
+
+function renderGrid(){
+  const list=CARS.filter(c=>state.filter==="Все"||c.cls===state.filter);
+  document.getElementById("count").textContent=`${list.length} ${plural(list.length,["машина","машины","машин"])} в подборке`;
+  if(!list.length){grid.innerHTML='<div class="empty">В этом классе сейчас нет свободных машин. Выберите другой класс — покажем ближайшие варианты.</div>';return;}
+  grid.innerHTML=list.map(c=>`
+    <article class="card" data-id="${c.id}" data-picked="${state.picked===c.id}">
+      <div class="pic"><span class="tag">${c.cls}</span>${carSVG(c.type,state.paint[c.id])}</div>
+      <div class="name"><h3>${c.name}</h3><div class="price">${c.price} €<small>/сут</small></div></div>
+      <div class="specs"><span>${c.seats} ${plural(c.seats,["место","места","мест"])}</span><span>${c.gear}</span><span>${c.eco}</span></div>
+      <div class="swatches"><span>Цвет</span>${c.colors.map(col=>`
+        <button class="sw" type="button" style="background:${col}" data-color="${col}"
+          aria-pressed="${state.paint[c.id]===col}" aria-label="Цвет ${col}"></button>`).join("")}</div>
+      <button class="btn ${state.picked===c.id?"":"btn-y"}" type="button" data-pick="${c.id}">
+        ${state.picked===c.id?"Выбрано ✓":"Выбрать"}</button>
+    </article>`).join("");
+}
+
+grid.addEventListener("click",e=>{
+  const sw=e.target.closest(".sw");
+  if(sw){const id=sw.closest(".card").dataset.id;state.paint[id]=sw.dataset.color;renderGrid();renderSum();return;}
+  const pick=e.target.closest("[data-pick]");
+  if(pick){
+    state.picked=pick.dataset.pick;renderGrid();renderSum();
+    document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+  }
+});
+
+/* ================= расчёт заказа ================= */
+const sumBody=document.getElementById("sumBody");
+function extras(){return [...document.querySelectorAll("[data-extra]")].filter(i=>i.checked)
+  .map(i=>({name:i.closest(".extra").querySelector("b").textContent,price:+i.dataset.price}));}
+
+function renderSum(){
+  const car=CARS.find(c=>c.id===state.picked);
+  const d=daysBetween();
+  if(!car){
+    sumBody.innerHTML=`<p class="hint" style="margin-top:0">Машина ещё не выбрана. Откройте автопарк и нажмите «Выбрать» — здесь появится расчёт.</p>
+      <a class="btn btn-y" href="#park" style="display:block;text-align:center;text-decoration:none">Перейти к автопарку</a>`;
+    return;
+  }
+  const ex=extras(), exSum=ex.reduce((s,x)=>s+x.price,0);
+  const total=(car.price+exSum)*d;
+  sumBody.innerHTML=`
+    <div class="sum-car">${carSVG(car.type,state.paint[car.id])}
+      <div><b>${car.name}</b><br><small style="color:#8f97a3">${car.cls} · ${car.gear}</small></div></div>
+    <div class="row"><span>Тариф</span><b>${car.price} € × ${d} ${plural(d,["сутки","суток","суток"])}</b></div>
+    ${ex.map(x=>`<div class="row"><span>${x.name}</span><b>${x.price*d} €</b></div>`).join("")}
+    <div class="row"><span>Пробег</span><b>300 км/сут включено</b></div>
+    <div class="total"><span>Итого</span><span>${total} €</span></div>
+    <button class="btn btn-y" type="button" id="confirm" ${d?"":"disabled"}>Забронировать</button>
+    <p class="hint">${d?"Оплата при получении. Отмена бесплатно за 24 часа.":"Укажите даты получения и возврата — срок аренды пока нулевой."}</p>`;
+  const btn=document.getElementById("confirm");
+  if(btn)btn.onclick=()=>{
+    const name=document.getElementById("fio").value.trim()||"водитель";
+    const num="KL-"+Math.floor(100000+Math.random()*899999);
+    document.getElementById("sum").innerHTML=`<div class="ok">
+      <h3>Бронь принята</h3>
+      <p>${car.name}, ${d} ${plural(d,["сутки","суток","суток"])}, ${total} €. Менеджер позвонит в течение 10 минут и подтвердит подачу.</p>
+      <p class="num">${num}</p>
+      <p style="margin:0"><small>Ждём вас, ${name}. Возьмите права и паспорт.</small></p>
+      <button class="btn btn-ghost" type="button" id="again" style="margin-top:14px;border-color:rgba(0,0,0,.3)">Изменить заказ</button></div>`;
+    document.getElementById("again").onclick=()=>{
+      document.getElementById("sum").innerHTML='<h3>Ваш заказ</h3><div id="sumBody"></div>';
+      window.sumBodyRef=document.getElementById("sumBody");location.reload();
+    };
+  };
+}
+
+document.querySelectorAll("[data-extra]").forEach(i=>i.addEventListener("change",renderSum));
+["from2","to2"].forEach(id=>document.getElementById(id).addEventListener("change",renderSum));
+["from","to"].forEach(id=>document.getElementById(id).addEventListener("change",e=>{
+  document.getElementById(id+"2").value=e.target.value;renderSum();
+}));
+document.getElementById("searchForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  document.getElementById("from2").value=document.getElementById("from").value;
+  document.getElementById("to2").value=document.getElementById("to").value;
+  renderSum();
+  document.getElementById("park").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("burger").onclick=e=>{
+  const n=document.getElementById("nav");const open=n.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded",String(open));
+};
+document.getElementById("nav").addEventListener("click",()=>document.getElementById("nav").classList.remove("open"));
+
+document.getElementById("heroArt").innerHTML=carSVG("coupe","#ffc800");
+renderGrid();renderSum();
+</script>
+</body>
+</html>
